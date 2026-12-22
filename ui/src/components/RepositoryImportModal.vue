@@ -34,8 +34,8 @@ function preventCloseWhileImporting(event: KeyboardEvent) {
     <template #header>
       <div class="repository-modal-header">
         <strong>从公开仓库导入</strong>
-        <VButton type="default" size="sm" :disabled="importing" @click="emit('close')"
-          >关闭</VButton
+        <VButton color="neutral" variant="outline" size="sm" :disabled="importing" @click="emit('close')"
+ >关闭</VButton
         >
       </div>
     </template>
@@ -97,21 +97,21 @@ function preventCloseWhileImporting(event: KeyboardEvent) {
     </div>
     <template #footer>
       <div class="repository-actions">
-        <VButton type="default" :disabled="importing" @click="emit('close')">取消</VButton>
+        <VButton color="neutral" variant="outline" :disabled="importing" @click="emit('close')">取消</VButton>
         <VButton
-          type="secondary"
-          :disabled="importing || previewing"
-          :loading="previewing"
-          @click="previewForm?.submit()"
-          >{{ previewing ? '正在预览…' : snapshot ? '重新预览' : '预览仓库' }}</VButton
+ color="neutral" variant="solid"
+ :disabled="importing || previewing"
+ :loading="previewing"
+ @click="previewForm?.submit()"
+ >{{ previewing ? '正在预览…' : snapshot ? '重新预览' : '预览仓库' }}</VButton
         >
         <VButton
-          v-permission="['plugin:portfolio:project:manage']"
-          type="primary"
-          :disabled="!canImport || importing || previewing"
-          :loading="importing"
-          @click="importProject"
-          >导入为草稿</VButton
+ v-permission="['plugin:portfolio:project:manage']"
+ color="primary"
+ :disabled="!canImport || importing || previewing"
+ :loading="importing"
+ @click="importProject"
+ >导入为草稿</VButton
         >
       </div>
     </template>
@@ -126,15 +126,15 @@ function preventCloseWhileImporting(event: KeyboardEvent) {
 }
 .repository-intro,
 .repository-hint {
-  color: #667085;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.875rem;
   line-height: 1.6;
   margin: 0;
 }
 .repository-error {
-  color: #b42318;
-  background: #fef3f2;
-  border: 1px solid #fecdca;
+  color: var(--ui-color-danger);
+  background: color-mix(in oklab, var(--ui-color-danger) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--ui-color-danger) 12%, transparent);
   border-radius: 6px;
   padding: 0.75rem;
   font-size: 0.875rem;
@@ -142,9 +142,9 @@ function preventCloseWhileImporting(event: KeyboardEvent) {
   margin: 0;
 }
 .repository-preview {
-  border: 1px solid #e4e7ec;
+  border: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   border-radius: 8px;
-  background: #f9fafb;
+  background: var(--ui-color-surface-subtle);
   padding: 1rem;
 }
 .repository-preview-header {
@@ -159,9 +159,9 @@ function preventCloseWhileImporting(event: KeyboardEvent) {
   min-width: 0;
 }
 .repository-provider {
-  color: #475467;
-  background: #fff;
-  border: 1px solid #e4e7ec;
+  color: var(--ui-color-info);
+  background: var(--ui-color-surface);
+  border: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   border-radius: 4px;
   padding: 0.125rem 0.5rem;
   font-size: 0.75rem;
@@ -182,7 +182,7 @@ function preventCloseWhileImporting(event: KeyboardEvent) {
   grid-column: span 2;
 }
 .repository-preview dt {
-  color: #667085;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.75rem;
 }
 .repository-preview dd {

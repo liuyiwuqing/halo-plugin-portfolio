@@ -315,10 +315,10 @@ onBeforeUnmount(() => {
   display: block;
   margin: 12px 0;
   overflow: visible;
-  border: 1px solid #dde5ef;
+  border: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   border-radius: 8px;
-  background: #ffffff;
-  box-shadow: 0 18px 38px -34px rgba(15, 23, 42, 0.66);
+  background: var(--ui-color-surface);
+  box-shadow: 0 18px 38px -34px color-mix(in oklab, var(--ui-color-foreground) 66%, transparent);
 }
 
 .portfolio-project-card-node__preview {
@@ -330,8 +330,8 @@ onBeforeUnmount(() => {
   border-radius: 8px 8px 0 0;
   padding: 14px;
   background:
-    radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.06), transparent 38%),
-    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    radial-gradient(circle at 0 0, color-mix(in oklab, var(--ui-color-primary) 6%, transparent), transparent 38%),
+    linear-gradient(180deg, var(--ui-color-surface) 0%, var(--ui-color-surface-subtle) 100%);
 }
 
 .portfolio-project-card-node__preview.is-empty {
@@ -343,16 +343,16 @@ onBeforeUnmount(() => {
   overflow: hidden;
   width: 100%;
   aspect-ratio: 16 / 10;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--ui-color-surface-fill);
   border-radius: 7px;
-  background: #eef2f7;
-  box-shadow: 0 16px 30px -28px rgba(15, 23, 42, 0.72);
+  background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+  box-shadow: 0 16px 30px -28px color-mix(in oklab, var(--ui-color-foreground) 72%, transparent);
 }
 
 .portfolio-project-card-node__cover.has-image::after {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(255, 255, 255, 0.58);
+  border: 1px solid color-mix(in oklab, var(--ui-color-surface) 58%, transparent);
   border-radius: inherit;
   content: '';
   pointer-events: none;
@@ -371,9 +371,9 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0) 48%),
-    repeating-linear-gradient(135deg, #eef2f7 0, #eef2f7 10px, #e5ebf3 10px, #e5ebf3 20px);
-  color: #64748b;
+    linear-gradient(135deg, color-mix(in oklab, var(--ui-color-surface) 82%, transparent), color-mix(in oklab, var(--ui-color-surface) 0%, transparent) 48%),
+    repeating-linear-gradient(135deg, color-mix(in oklab, var(--ui-color-info) 12%, transparent) 0, color-mix(in oklab, var(--ui-color-info) 12%, transparent) 10px, color-mix(in oklab, var(--ui-color-info) 12%, transparent) 10px, color-mix(in oklab, var(--ui-color-info) 12%, transparent) 20px);
+  color: var(--ui-color-foreground-muted);
 }
 
 .portfolio-project-card-node__cover-placeholder svg {
@@ -395,7 +395,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 7px;
-  color: #64748b;
+  color: var(--ui-color-foreground-muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -407,8 +407,8 @@ onBeforeUnmount(() => {
   flex: 0 0 auto;
   border-radius: 5px;
   padding: 3px 6px;
-  background: #ecfdf3;
-  color: #067647;
+  background: color-mix(in oklab, var(--ui-color-success) 12%, transparent);
+  color: var(--ui-color-success);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0;
@@ -417,7 +417,7 @@ onBeforeUnmount(() => {
 
 .portfolio-project-card-node__body strong {
   overflow: hidden;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 19px;
   font-weight: 750;
   line-height: 1.28;
@@ -430,7 +430,7 @@ onBeforeUnmount(() => {
   margin: 7px 0 0;
   overflow: hidden;
   max-width: 64ch;
-  color: #475569;
+  color: var(--ui-color-foreground-secondary);
   font-size: 13px;
   line-height: 1.62;
   -webkit-box-orient: vertical;
@@ -449,8 +449,8 @@ onBeforeUnmount(() => {
   align-items: center;
   border-radius: 5px;
   padding: 4px 7px;
-  background: #eef4ff;
-  color: #344054;
+  background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+  color: var(--ui-color-info);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
@@ -458,9 +458,9 @@ onBeforeUnmount(() => {
 
 .portfolio-project-picker {
   position: relative;
-  border-top: 1px solid #edf1f6;
+  border-top: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   padding: 10px;
-  background: #fbfcfe;
+  background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   border-radius: 0 0 8px 8px;
 }
 
@@ -475,10 +475,10 @@ onBeforeUnmount(() => {
   grid-template-columns: 18px minmax(0, 1fr) 18px;
   align-items: center;
   gap: 8px;
-  border: 1px solid #d4dce8;
+  border: 1px solid var(--ui-color-info);
   border-radius: 7px;
-  background: #ffffff;
-  color: #667085;
+  background: var(--ui-color-surface);
+  color: var(--ui-color-foreground-muted);
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
@@ -496,8 +496,8 @@ onBeforeUnmount(() => {
 }
 
 .portfolio-project-picker__trigger:hover {
-  border-color: #b8c4d4;
-  box-shadow: 0 8px 22px -20px rgba(15, 23, 42, 0.8);
+  border-color: var(--ui-color-info);
+  box-shadow: 0 8px 22px -20px color-mix(in oklab, var(--ui-color-foreground) 80%, transparent);
 }
 
 .portfolio-project-picker__trigger:active {
@@ -505,12 +505,12 @@ onBeforeUnmount(() => {
 }
 
 .portfolio-project-picker__trigger.is-open {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: var(--ui-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-color-primary) 12%, transparent);
 }
 
 .portfolio-project-picker__trigger.has-selection {
-  color: #111827;
+  color: var(--ui-color-foreground);
 }
 
 .portfolio-project-picker__trigger > span {
@@ -530,15 +530,15 @@ onBeforeUnmount(() => {
   justify-content: center;
   border: 0;
   border-radius: 5px;
-  background: #f2f4f7;
-  color: #667085;
+  background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+  color: var(--ui-color-foreground-muted);
   cursor: pointer;
   padding: 0;
 }
 
 .portfolio-project-picker__clear:hover {
-  background: #e4e7ec;
-  color: #344054;
+  background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+  color: var(--ui-color-info);
 }
 
 .portfolio-project-picker__chevron {
@@ -556,12 +556,12 @@ onBeforeUnmount(() => {
   bottom: calc(100% + 8px);
   left: 10px;
   overflow: hidden;
-  border: 1px solid #d9e0ea;
+  border: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--ui-color-surface);
   box-shadow:
-    0 22px 54px -30px rgba(15, 23, 42, 0.68),
-    0 0 0 1px rgba(255, 255, 255, 0.72) inset;
+    0 22px 54px -30px color-mix(in oklab, var(--ui-color-foreground) 68%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--ui-color-surface) 72%, transparent) inset;
 }
 
 .portfolio-project-picker__search {
@@ -569,23 +569,23 @@ onBeforeUnmount(() => {
   grid-template-columns: 18px minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-  border-bottom: 1px solid #edf1f6;
+  border-bottom: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   padding: 10px 12px;
-  color: #667085;
+  color: var(--ui-color-foreground-muted);
 }
 
 .portfolio-project-picker__search input {
   width: 100%;
   border: 0;
   background: transparent;
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 13px;
   line-height: 1.5;
   outline: none;
 }
 
 .portfolio-project-picker__search input::placeholder {
-  color: #98a2b3;
+  color: var(--ui-color-foreground-subtle);
 }
 
 .portfolio-project-picker__list {
@@ -613,7 +613,7 @@ onBeforeUnmount(() => {
 
 .portfolio-project-picker__option:hover,
 .portfolio-project-picker__option.is-selected {
-  background: #f1f5f9;
+  background: var(--ui-color-surface-muted);
 }
 
 .portfolio-project-picker__option-cover {
@@ -624,8 +624,8 @@ onBeforeUnmount(() => {
   justify-content: center;
   overflow: hidden;
   border-radius: 6px;
-  background: #e9eef5;
-  color: #64748b;
+  background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+  color: var(--ui-color-foreground-muted);
 }
 
 .portfolio-project-picker__option-cover img {
@@ -650,32 +650,32 @@ onBeforeUnmount(() => {
 }
 
 .portfolio-project-picker__option-main strong {
-  color: #111827;
+  color: var(--ui-color-foreground);
   font-size: 13px;
   font-weight: 650;
   line-height: 1.35;
 }
 
 .portfolio-project-picker__option-main span {
-  color: #667085;
+  color: var(--ui-color-foreground-muted);
   font-size: 12px;
   line-height: 1.35;
 }
 
 .portfolio-project-picker__option > svg:last-child {
-  color: #2563eb;
+  color: var(--ui-color-primary);
 }
 
 .portfolio-project-picker__state {
   padding: 22px 12px;
-  color: #667085;
+  color: var(--ui-color-foreground-muted);
   font-size: 13px;
   line-height: 1.6;
   text-align: center;
 }
 
 .portfolio-project-picker__state.is-error {
-  color: #b42318;
+  color: var(--ui-color-danger);
 }
 
 .portfolio-project-picker__skeletons {
@@ -687,7 +687,7 @@ onBeforeUnmount(() => {
 .portfolio-project-picker__skeletons span {
   height: 50px;
   border-radius: 7px;
-  background: linear-gradient(90deg, #f2f4f7 0%, #e4e7ec 48%, #f2f4f7 100%);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--ui-color-info) 12%, transparent) 0%, color-mix(in oklab, var(--ui-color-info) 12%, transparent) 48%, color-mix(in oklab, var(--ui-color-info) 12%, transparent) 100%);
   background-size: 240% 100%;
   animation: portfolio-project-picker-loading 1.1s ease-in-out infinite;
 }

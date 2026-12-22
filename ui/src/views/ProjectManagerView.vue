@@ -361,20 +361,20 @@ onMounted(fetchOptions)
           <span>查看前台</span>
         </button>
         <VButton
-          v-permission="['plugin:portfolio:project:manage']"
-          type="secondary"
-          size="sm"
-          @click="importVisible = true"
-        >
+ v-permission="['plugin:portfolio:project:manage']"
+ color="neutral" variant="solid"
+ size="sm"
+ @click="importVisible = true"
+ >
           从仓库导入
         </VButton>
         <VButton
-          v-permission="['plugin:portfolio:project:manage']"
-          type="primary"
-          size="sm"
-          class="portfolio-header-primary-button"
-          @click="openCreateModal"
-        >
+ v-permission="['plugin:portfolio:project:manage']"
+ color="primary"
+ size="sm"
+ class="portfolio-header-primary-button"
+ @click="openCreateModal"
+ >
           <template #icon>
             <RiAddLine />
           </template>
@@ -387,8 +387,8 @@ onMounted(fetchOptions)
   <div class="portfolio-manager-container">
     <div v-if="optionsError" class="portfolio-options-error" role="alert">
       分类选项加载失败。
-      <VButton type="secondary" size="sm" :loading="optionsLoading" @click="fetchOptions"
-        >重试</VButton
+      <VButton color="neutral" variant="solid" size="sm" :loading="optionsLoading" @click="fetchOptions"
+ >重试</VButton
       >
     </div>
     <!-- 状态页签 -->
@@ -483,8 +483,8 @@ onMounted(fetchOptions)
               @keyup.enter="submitSearch"
             />
           </div>
-          <VButton type="default" class="portfolio-filter-button" @click="submitSearch"
-            >搜索</VButton
+          <VButton color="neutral" variant="outline" class="portfolio-filter-button" @click="submitSearch"
+ >搜索</VButton
           >
           <div class="filter-select-wrapper">
             <select v-model="filters.featured" aria-label="筛选推荐项目">
@@ -500,8 +500,8 @@ onMounted(fetchOptions)
               <option value="metadata.creationTimestamp,asc">最早创建</option>
             </select>
           </div>
-          <VButton type="default" class="portfolio-filter-button" @click="resetFilters"
-            >重置筛选</VButton
+          <VButton color="neutral" variant="outline" class="portfolio-filter-button" @click="resetFilters"
+ >重置筛选</VButton
           >
         </div>
       </template>
@@ -511,7 +511,7 @@ onMounted(fetchOptions)
 
         <VEmpty v-else-if="listError" title="加载失败" :message="listError">
           <template #actions>
-            <VButton type="secondary" @click="fetchProjects()">重试</VButton>
+            <VButton color="neutral" variant="solid" @click="fetchProjects()">重试</VButton>
           </template>
         </VEmpty>
 
@@ -521,7 +521,7 @@ onMounted(fetchOptions)
           message="没有找到匹配的项目，试着换个搜索词或筛选条件。"
         >
           <template #actions>
-            <VButton type="secondary" @click="resetFilters">清空筛选</VButton>
+            <VButton color="neutral" variant="solid" @click="resetFilters">清空筛选</VButton>
           </template>
         </VEmpty>
 
@@ -609,14 +609,14 @@ onMounted(fetchOptions)
                       : '尚未同步仓库数据'
                   }}</span>
                   <VButton
-                    v-if="canSync(project)"
-                    v-permission="['plugin:portfolio:project:manage']"
-                    type="secondary"
-                    size="sm"
-                    :loading="syncing.has(project.slug)"
-                    :disabled="syncing.has(project.slug)"
-                    @click="syncRepository(project)"
-                    >同步</VButton
+ v-if="canSync(project)"
+ v-permission="['plugin:portfolio:project:manage']"
+ color="neutral" variant="solid"
+ size="sm"
+ :loading="syncing.has(project.slug)"
+ :disabled="syncing.has(project.slug)"
+ @click="syncRepository(project)"
+ >同步</VButton
                   >
                 </div>
                 <p v-if="syncErrors[project.slug]" class="repository-sync-error" role="alert">
@@ -777,8 +777,8 @@ onMounted(fetchOptions)
     <template #header>
       <div class="portfolio-modal-header">
         <strong>{{ editing ? '编辑项目' : '新增项目' }}</strong>
-        <VButton type="secondary" size="sm" :disabled="saving" @click="modalVisible = false"
-          >关闭</VButton
+        <VButton color="neutral" variant="solid" size="sm" :disabled="saving" @click="modalVisible = false"
+ >关闭</VButton
         >
       </div>
     </template>
@@ -843,19 +843,19 @@ onMounted(fetchOptions)
                   placeholder="https://example.com/cover.png"
                 />
                 <div class="portfolio-admin-cover-actions">
-                  <VButton type="secondary" size="sm" @click="coverPickerVisible = true">
+                  <VButton color="neutral" variant="solid" size="sm" @click="coverPickerVisible = true">
                     <template #icon>
                       <RiImageAddLine />
                     </template>
                     从附件选择
                   </VButton>
                   <VButton
-                    v-if="form.cover"
-                    type="default"
-                    size="sm"
-                    class="portfolio-admin-cover-clear"
-                    @click="form.cover = ''"
-                  >
+ v-if="form.cover"
+ color="neutral" variant="outline"
+ size="sm"
+ class="portfolio-admin-cover-clear"
+ @click="form.cover = ''"
+ >
                     清空
                   </VButton>
                 </div>
@@ -961,16 +961,16 @@ onMounted(fetchOptions)
     </fieldset>
     <template #footer>
       <div class="portfolio-admin-modal-actions">
-        <VButton type="secondary" :disabled="saving" @click="modalVisible = false">
+        <VButton color="neutral" variant="solid" :disabled="saving" @click="modalVisible = false">
           <span class="portfolio-admin-button-content">取消</span>
         </VButton>
         <VButton
-          v-permission="['plugin:portfolio:project:manage']"
-          type="primary"
-          :loading="saving"
-          :disabled="saving"
-          @click="submitForm"
-        >
+ v-permission="['plugin:portfolio:project:manage']"
+ color="primary"
+ :loading="saving"
+ :disabled="saving"
+ @click="submitForm"
+ >
           <span class="portfolio-admin-button-content">保存</span>
         </VButton>
       </div>
@@ -1017,7 +1017,7 @@ onMounted(fetchOptions)
 .portfolio-filter-button {
   height: 2.25rem;
   padding: 0 0.875rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--portfolio-radius-sm);
   font-size: 0.875rem;
 }
 .portfolio-options-error {
@@ -1025,12 +1025,12 @@ onMounted(fetchOptions)
   gap: 0.5rem;
   align-items: center;
   margin-bottom: 1rem;
-  color: #b42318;
+  color: var(--ui-color-danger);
 }
 .project-repository-meta {
   margin-top: 0.75rem;
   font-size: 0.75rem;
-  color: #667085;
+  color: var(--ui-color-foreground-muted);
 }
 .repository-statistics,
 .repository-sync-row {
@@ -1044,13 +1044,13 @@ onMounted(fetchOptions)
   justify-content: space-between;
 }
 .repository-sync-error {
-  color: #b42318;
+  color: var(--ui-color-danger);
   margin-top: 0.5rem;
 }
 .stack-filter {
   border: none;
   border-radius: 4px;
-  background: #f2f4f7;
+  background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   padding: 2px 6px;
   font: inherit;
   cursor: pointer;
@@ -1072,17 +1072,17 @@ fieldset.portfolio-admin-form {
   gap: 0.375rem;
   height: 2rem;
   padding: 0 0.75rem;
-  border: 1px solid #d7dee8;
+  border: 1px solid var(--ui-color-info);
   border-radius: 6px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.96)), #fff;
-  color: #344054;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--ui-color-surface) 98%, transparent), color-mix(in oklab, var(--ui-color-surface-subtle) 96%, transparent)), var(--ui-color-surface);
+  color: var(--ui-color-info);
   cursor: pointer;
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1;
   box-shadow:
-    0 1px 2px rgba(16, 24, 40, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.76);
+    0 1px 2px color-mix(in oklab, var(--ui-color-info) 5%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 76%, transparent);
   transition:
     border-color 0.18s ease,
     background-color 0.18s ease,
@@ -1093,33 +1093,33 @@ fieldset.portfolio-admin-form {
   svg {
     width: 0.875rem;
     height: 0.875rem;
-    color: #475467;
+    color: var(--ui-color-info);
   }
 
   &:hover {
-    border-color: color-mix(in srgb, var(--halo-primary-color, #006aff), #d7dee8 58%);
-    background: #fff;
-    color: #101828;
+    border-color: color-mix(in srgb, var(--halo-primary-color, var(--ui-color-info)), var(--ui-color-info) 58%);
+    background: var(--ui-color-surface);
+    color: var(--ui-color-info);
     box-shadow:
-      0 6px 14px rgba(15, 23, 42, 0.08),
-      0 0 0 2px color-mix(in srgb, var(--halo-primary-color, #006aff), transparent 88%);
+      0 6px 14px color-mix(in oklab, var(--ui-color-foreground) 8%, transparent),
+      0 0 0 2px color-mix(in srgb, var(--halo-primary-color, var(--ui-color-info)), transparent 88%);
 
     svg {
-      color: var(--halo-primary-color, #006aff);
+      color: var(--halo-primary-color, var(--ui-color-info));
     }
   }
 
   &:active {
     transform: translateY(1px);
     box-shadow:
-      0 1px 2px rgba(16, 24, 40, 0.06),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      0 1px 2px color-mix(in oklab, var(--ui-color-info) 6%, transparent),
+      inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 70%, transparent);
   }
 
   &:focus-visible {
     outline: none;
-    border-color: var(--halo-primary-color, #006aff);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--halo-primary-color, #006aff), transparent 82%);
+    border-color: var(--halo-primary-color, var(--ui-color-info));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--halo-primary-color, var(--ui-color-info)), transparent 82%);
   }
 }
 
@@ -1128,30 +1128,30 @@ fieldset.portfolio-admin-form {
   border-radius: 6px;
   font-weight: 600;
   box-shadow:
-    0 6px 14px color-mix(in srgb, var(--halo-primary-color, #006aff), transparent 82%),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 6px 14px color-mix(in srgb, var(--halo-primary-color, var(--ui-color-info)), transparent 82%),
+    inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 22%, transparent);
 }
 
 .portfolio-manager-container {
-  --portfolio-primary: var(--halo-primary-color, #006aff);
-  --portfolio-ink: oklch(20% 0.04 250);
-  --portfolio-muted: oklch(50% 0.03 250);
-  --portfolio-subtle: oklch(70% 0.02 250);
-  --portfolio-line: oklch(88% 0.02 250);
-  --portfolio-soft: oklch(97% 0.01 250);
-  --portfolio-bg: #ffffff;
+  --portfolio-primary: var(--halo-primary-color, var(--ui-color-info));
+  --portfolio-ink: var(--ui-color-foreground);
+  --portfolio-muted: var(--ui-color-foreground-muted);
+  --portfolio-subtle: var(--ui-color-foreground-subtle);
+  --portfolio-line: var(--ui-color-border);
+  --portfolio-soft: var(--ui-color-surface-subtle);
+  --portfolio-bg: var(--ui-color-surface);
   --portfolio-focus: color-mix(in srgb, var(--portfolio-primary), transparent 84%);
-  --portfolio-success: #12b76a;
-  --portfolio-warning: #f79009;
-  --portfolio-archived: #667085;
-  --portfolio-danger: #d92d20;
+  --portfolio-success: var(--ui-color-success);
+  --portfolio-warning: var(--ui-color-warning);
+  --portfolio-archived: var(--ui-color-foreground-muted);
+  --portfolio-danger: var(--ui-color-danger);
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --portfolio-radius-sm: 6px;
+  --portfolio-radius-md: 10px;
+  --portfolio-radius-lg: 14px;
 
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --portfolio-shadow-sm: 0 1px 2px color-mix(in oklab, var(--ui-color-info) 6%, transparent);
+  --portfolio-shadow-md: 0 4px 12px color-mix(in oklab, var(--ui-color-info) 8%, transparent);
 
   display: flex;
   flex-direction: column;
@@ -1222,9 +1222,9 @@ fieldset.portfolio-admin-form {
 .search-input-wrapper {
   display: flex;
   align-items: center;
-  background: #fff;
+  background: var(--ui-color-surface);
   border: 1px solid var(--portfolio-line);
-  border-radius: var(--radius-sm);
+  border-radius: var(--portfolio-radius-sm);
   padding: 0 0.75rem;
   height: 2.25rem;
   width: 100%;
@@ -1267,9 +1267,9 @@ fieldset.portfolio-admin-form {
 .filter-select-wrapper {
   display: flex;
   align-items: center;
-  background: #fff;
+  background: var(--ui-color-surface);
   border: 1px solid var(--portfolio-line);
-  border-radius: var(--radius-sm);
+  border-radius: var(--portfolio-radius-sm);
   height: 2.25rem;
   padding: 0 0.5rem;
   transition: border-color 0.2s;
@@ -1306,8 +1306,8 @@ fieldset.portfolio-admin-form {
     width: 2.125rem;
     height: 2rem;
     border: 1px solid var(--portfolio-line);
-    border-radius: var(--radius-sm);
-    background: #fff;
+    border-radius: var(--portfolio-radius-sm);
+    background: var(--ui-color-surface);
     color: var(--portfolio-subtle);
     cursor: pointer;
     transition:
@@ -1317,13 +1317,13 @@ fieldset.portfolio-admin-form {
       box-shadow 0.18s ease;
 
     &:hover {
-      border-color: #c7cfdb;
+      border-color: var(--ui-color-info);
       color: var(--portfolio-ink);
     }
 
     &.active {
       border-color: var(--portfolio-primary);
-      background: #f0f7ff;
+      background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
       color: var(--portfolio-ink);
       box-shadow: 0 0 0 2px color-mix(in srgb, var(--portfolio-primary), transparent 86%);
     }
@@ -1337,13 +1337,13 @@ fieldset.portfolio-admin-form {
   width: 2.125rem;
   height: 2rem;
   border: 1px solid var(--portfolio-line);
-  border-radius: var(--radius-sm);
-  background: #fff;
-  color: #667085;
+  border-radius: var(--portfolio-radius-sm);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-foreground-muted);
   cursor: pointer;
   box-shadow:
-    0 1px 2px rgba(16, 24, 40, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.74);
+    0 1px 2px color-mix(in oklab, var(--ui-color-info) 4%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 74%, transparent);
   transition:
     border-color 0.18s ease,
     background-color 0.18s ease,
@@ -1357,19 +1357,19 @@ fieldset.portfolio-admin-form {
   }
 
   &:hover {
-    border-color: color-mix(in srgb, var(--portfolio-primary), #c7cfdb 68%);
-    background: #f7fbff;
+    border-color: color-mix(in srgb, var(--portfolio-primary), var(--ui-color-info) 68%);
+    background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
     color: var(--portfolio-primary);
     box-shadow:
-      0 4px 10px rgba(33, 56, 94, 0.08),
+      0 4px 10px color-mix(in oklab, var(--ui-color-info) 8%, transparent),
       0 0 0 2px color-mix(in srgb, var(--portfolio-primary), transparent 88%);
   }
 
   &:active {
     transform: translateY(1px);
     box-shadow:
-      0 1px 2px rgba(16, 24, 40, 0.05),
-      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      0 1px 2px color-mix(in oklab, var(--ui-color-info) 5%, transparent),
+      inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 70%, transparent);
   }
 
   &:focus-visible {
@@ -1382,7 +1382,7 @@ fieldset.portfolio-admin-form {
 /* 内容区 */
 .portfolio-content-area {
   padding: 1.5rem;
-  background: #fff;
+  background: var(--ui-color-surface);
 }
 
 /* 视图模式: 网格 (Grid) */
@@ -1405,10 +1405,10 @@ fieldset.portfolio-admin-form {
     gap: 1rem;
     overflow: hidden;
     padding: 1rem;
-    border: 1px solid #dbe3ee;
-    border-radius: var(--radius-md);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.92)), #fff;
-    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    border: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+    border-radius: var(--portfolio-radius-md);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--ui-color-surface) 96%, transparent), color-mix(in oklab, var(--ui-color-surface-subtle) 92%, transparent)), var(--ui-color-surface);
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--ui-color-info) 4%, transparent);
 
     &::before {
       position: absolute;
@@ -1433,22 +1433,22 @@ fieldset.portfolio-admin-form {
     }
 
     &:hover {
-      border-color: color-mix(in srgb, var(--portfolio-primary), #dbe3ee 74%);
+      border-color: color-mix(in srgb, var(--portfolio-primary), color-mix(in oklab, var(--ui-color-info) 12%, transparent) 74%);
       background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 249, 255, 0.94)), #fff;
+        linear-gradient(180deg, color-mix(in oklab, var(--ui-color-surface) 98%, transparent), color-mix(in oklab, var(--ui-color-info) 12%, transparent)), var(--ui-color-surface);
       transform: none;
       box-shadow:
-        0 10px 24px rgba(33, 56, 94, 0.08),
-        0 1px 2px rgba(16, 24, 40, 0.04);
+        0 10px 24px color-mix(in oklab, var(--ui-color-info) 8%, transparent),
+        0 1px 2px color-mix(in oklab, var(--ui-color-info) 4%, transparent);
     }
 
     .project-cover-box {
       width: 4.75rem;
       aspect-ratio: 1;
-      border-radius: var(--radius-sm);
+      border-radius: var(--portfolio-radius-sm);
       align-self: start;
-      border: 1px solid #d8e1ec;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      border: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+      box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 72%, transparent);
     }
 
     .project-item-overlay {
@@ -1485,9 +1485,9 @@ fieldset.portfolio-admin-form {
 .project-item-card {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--ui-color-surface);
   border: 1px solid var(--portfolio-line);
-  border-radius: var(--radius-md);
+  border-radius: var(--portfolio-radius-md);
   overflow: hidden;
   transition:
     transform 0.2s,
@@ -1495,7 +1495,7 @@ fieldset.portfolio-admin-form {
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--portfolio-shadow-md);
 
     .project-item-overlay {
       opacity: 1;
@@ -1545,8 +1545,8 @@ fieldset.portfolio-admin-form {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
+  background: color-mix(in oklab, var(--ui-color-foreground) 60%, transparent);
+  color: var(--ui-color-primary-foreground);
   padding: 2px 8px;
   border-radius: 4px;
   font-size: 0.75rem;
@@ -1562,8 +1562,8 @@ fieldset.portfolio-admin-form {
   justify-content: center;
   padding: 1rem;
   background:
-    radial-gradient(circle at 50% 35%, rgba(15, 23, 42, 0.18), rgba(15, 23, 42, 0.62)),
-    linear-gradient(180deg, rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.44));
+    radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--ui-color-foreground) 18%, transparent), color-mix(in oklab, var(--ui-color-foreground) 62%, transparent)),
+    linear-gradient(180deg, color-mix(in oklab, var(--ui-color-foreground) 8%, transparent), color-mix(in oklab, var(--ui-color-foreground) 44%, transparent));
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.22s ease;
@@ -1586,12 +1586,12 @@ fieldset.portfolio-admin-form {
   display: flex;
   gap: 0.5rem;
   padding: 0.45rem;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: var(--radius-md);
-  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid color-mix(in oklab, var(--ui-color-surface) 24%, transparent);
+  border-radius: var(--portfolio-radius-md);
+  background: color-mix(in oklab, var(--ui-color-foreground) 58%, transparent);
   box-shadow:
-    0 14px 32px rgba(15, 23, 42, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 14px 32px color-mix(in oklab, var(--ui-color-foreground) 28%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 20%, transparent);
   opacity: 0;
   transform: translateY(0.5rem) scale(0.98);
   transition:
@@ -1607,17 +1607,17 @@ fieldset.portfolio-admin-form {
   min-width: 4.875rem;
   height: 2.125rem;
   padding: 0 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.92);
-  color: #1d2939;
+  border: 1px solid color-mix(in oklab, var(--ui-color-surface) 28%, transparent);
+  border-radius: var(--portfolio-radius-sm);
+  background: color-mix(in oklab, var(--ui-color-surface) 92%, transparent);
+  color: var(--ui-color-info);
   cursor: pointer;
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1;
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    0 1px 2px color-mix(in oklab, var(--ui-color-foreground) 10%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 75%, transparent);
   transition:
     background-color 0.18s ease,
     border-color 0.18s ease,
@@ -1632,41 +1632,41 @@ fieldset.portfolio-admin-form {
   }
 
   &:hover {
-    border-color: rgba(255, 255, 255, 0.66);
-    background: #fff;
-    color: #101828;
+    border-color: color-mix(in oklab, var(--ui-color-surface) 66%, transparent);
+    background: var(--ui-color-surface);
+    color: var(--ui-color-info);
     transform: translateY(-1px);
     box-shadow:
-      0 8px 18px rgba(15, 23, 42, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.82);
+      0 8px 18px color-mix(in oklab, var(--ui-color-foreground) 18%, transparent),
+      inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 82%, transparent);
   }
 
   &:active {
     transform: translateY(0);
     box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      0 1px 2px color-mix(in oklab, var(--ui-color-foreground) 14%, transparent),
+      inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 65%, transparent);
   }
 
   &:focus-visible {
     outline: none;
-    border-color: #fff;
+    border-color: var(--ui-color-surface);
     box-shadow:
-      0 0 0 3px rgba(255, 255, 255, 0.38),
+      0 0 0 3px color-mix(in oklab, var(--ui-color-surface) 38%, transparent),
       0 0 0 5px color-mix(in srgb, var(--portfolio-primary), transparent 30%);
   }
 
   &.is-edit {
-    color: #1849a9;
+    color: var(--ui-color-info);
   }
 
   &.is-danger {
-    color: #b42318;
+    color: var(--ui-color-danger);
 
     &:hover {
-      border-color: rgba(254, 202, 202, 0.92);
-      background: #fef3f2;
-      color: #912018;
+      border-color: color-mix(in oklab, var(--ui-color-danger) 12%, transparent);
+      background: color-mix(in oklab, var(--ui-color-danger) 12%, transparent);
+      color: var(--ui-color-danger);
     }
   }
 }
@@ -1709,7 +1709,7 @@ fieldset.portfolio-admin-form {
 .project-slug {
   overflow: hidden;
   max-width: min(22rem, 100%);
-  color: #64748b;
+  color: var(--ui-color-foreground-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.75rem;
   font-weight: 500;
@@ -1750,7 +1750,7 @@ fieldset.portfolio-admin-form {
   height: 1.5rem;
   padding: 0 0.5rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--portfolio-radius-sm);
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
@@ -1758,20 +1758,20 @@ fieldset.portfolio-admin-form {
 }
 
 .project-status-badge {
-  color: #b54708;
-  background: #fffaeb;
-  border-color: #fedf89;
+  color: var(--ui-color-warning);
+  background: color-mix(in oklab, var(--ui-color-warning) 12%, transparent);
+  border-color: var(--ui-color-warning);
 
   &.status-published {
-    color: #067647;
-    background: #ecfdf3;
-    border-color: #abefc6;
+    color: var(--ui-color-success);
+    background: color-mix(in oklab, var(--ui-color-success) 12%, transparent);
+    border-color: var(--ui-color-success);
   }
 
   &.status-archived {
-    color: #475467;
-    background: #f2f4f7;
-    border-color: #d0d5dd;
+    color: var(--ui-color-info);
+    background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+    border-color: var(--ui-color-info);
   }
 }
 
@@ -1780,29 +1780,29 @@ fieldset.portfolio-admin-form {
   height: 0.425rem;
   border-radius: 999px;
   background: var(--portfolio-warning);
-  box-shadow: 0 0 0 2px rgba(247, 144, 9, 0.14);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ui-color-warning) 14%, transparent);
 }
 
 .project-status-badge.status-published .status-badge-dot {
   background: var(--portfolio-success);
-  box-shadow: 0 0 0 2px rgba(18, 183, 106, 0.14);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ui-color-success) 14%, transparent);
 }
 
 .project-status-badge.status-archived .status-badge-dot {
   background: var(--portfolio-archived);
-  box-shadow: 0 0 0 2px rgba(102, 112, 133, 0.14);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ui-color-foreground-muted) 14%, transparent);
 }
 
 .project-featured-badge {
-  color: #7a2e0e;
-  background: #fff4ed;
-  border-color: #fed7aa;
+  color: var(--ui-color-danger);
+  background: color-mix(in oklab, var(--ui-color-warning) 12%, transparent);
+  border-color: color-mix(in oklab, var(--ui-color-warning) 12%, transparent);
 }
 
 .project-summary {
   margin: 0;
   font-size: 0.875rem;
-  color: #475467;
+  color: var(--ui-color-info);
   line-height: 1.6;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1856,9 +1856,9 @@ fieldset.portfolio-admin-form {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   overflow: hidden;
-  border: 1px solid #e4eaf2;
-  border-radius: var(--radius-sm);
-  background: #f8fafc;
+  border: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+  border-radius: var(--portfolio-radius-sm);
+  background: var(--ui-color-surface-subtle);
 }
 
 .project-list-meta-block {
@@ -1866,7 +1866,7 @@ fieldset.portfolio-admin-form {
   gap: 0.325rem;
   min-width: 0;
   padding: 0.625rem 0.75rem;
-  border-right: 1px solid #e4eaf2;
+  border-right: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
 
   &:last-child {
     border-right: 0;
@@ -1875,7 +1875,7 @@ fieldset.portfolio-admin-form {
 
 .project-list-meta-label,
 .project-list-chip-label {
-  color: #667085;
+  color: var(--ui-color-foreground-muted);
   font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1;
@@ -1901,30 +1901,30 @@ fieldset.portfolio-admin-form {
 
 .project-list-pill {
   padding: 0 0.5rem;
-  border: 1px solid #b9e6fe;
-  color: #026aa2;
-  background: #f0f9ff;
+  border: 1px solid var(--ui-color-info);
+  color: var(--ui-color-info);
+  background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
 
   &.is-type {
-    border-color: #c7d7fe;
-    color: #3538cd;
-    background: #eef4ff;
+    border-color: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+    color: var(--ui-color-info);
+    background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   }
 }
 
 .project-list-source {
   gap: 0.35rem;
-  color: #344054;
+  color: var(--ui-color-info);
 
   svg {
     width: 0.875rem;
     height: 0.875rem;
-    color: #24292f;
+    color: var(--ui-color-foreground);
   }
 }
 
 .project-list-priority {
-  color: #475467;
+  color: var(--ui-color-info);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1954,10 +1954,10 @@ fieldset.portfolio-admin-form {
   min-height: 1.375rem;
   overflow: hidden;
   padding: 0 0.45rem;
-  border: 1px solid #e4e7ec;
+  border: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   border-radius: 5px;
-  background: #fff;
-  color: #475467;
+  background: var(--ui-color-surface);
+  color: var(--ui-color-info);
   font-size: 0.6875rem;
   font-weight: 500;
   line-height: 1;
@@ -1965,21 +1965,21 @@ fieldset.portfolio-admin-form {
   white-space: nowrap;
 
   &.is-stack {
-    border-color: #bae6fd;
-    color: #0369a1;
-    background: #f0f9ff;
+    border-color: var(--ui-color-info);
+    color: var(--ui-color-info);
+    background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   }
 
   &.is-tag {
-    border-color: #bbf7d0;
-    color: #15803d;
-    background: #f0fdf4;
+    border-color: color-mix(in oklab, var(--ui-color-success) 12%, transparent);
+    color: var(--ui-color-success);
+    background: color-mix(in oklab, var(--ui-color-success) 12%, transparent);
   }
 
   &.is-more {
-    border-color: #d0d5dd;
-    color: #667085;
-    background: #f8fafc;
+    border-color: var(--ui-color-info);
+    color: var(--ui-color-foreground-muted);
+    background: var(--ui-color-surface-subtle);
   }
 }
 
@@ -1998,10 +1998,10 @@ fieldset.portfolio-admin-form {
   width: 100%;
   height: 2.125rem;
   padding: 0 0.75rem;
-  border: 1px solid #d0d5dd;
-  border-radius: var(--radius-sm);
-  background: #fff;
-  color: #344054;
+  border: 1px solid var(--ui-color-info);
+  border-radius: var(--portfolio-radius-sm);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-info);
   cursor: pointer;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -2021,9 +2021,9 @@ fieldset.portfolio-admin-form {
   }
 
   &:hover {
-    border-color: #98a2b3;
-    background: #f8fafc;
-    color: #101828;
+    border-color: var(--ui-color-foreground-subtle);
+    background: var(--ui-color-surface-subtle);
+    color: var(--ui-color-info);
   }
 
   &:active {
@@ -2036,54 +2036,54 @@ fieldset.portfolio-admin-form {
   }
 
   &.is-link {
-    border-color: #b9e6fe;
-    color: #026aa2;
-    background: #f0f9ff;
+    border-color: var(--ui-color-info);
+    color: var(--ui-color-info);
+    background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
 
     &:hover {
-      border-color: #7dd3fc;
-      background: #e0f2fe;
-      color: #075985;
+      border-color: var(--ui-color-primary);
+      background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+      color: var(--ui-color-info);
     }
   }
 
   &.is-edit {
-    border-color: #c7d7fe;
-    color: #3538cd;
-    background: #eef4ff;
+    border-color: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+    color: var(--ui-color-info);
+    background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
 
     &:hover {
-      border-color: #a4bcfd;
-      background: #e0eaff;
-      color: #2d31a6;
+      border-color: var(--ui-color-info);
+      background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+      color: var(--ui-color-info);
     }
   }
 
   &.is-danger {
-    border-color: #fecaca;
+    border-color: color-mix(in oklab, var(--ui-color-danger) 12%, transparent);
     color: var(--portfolio-danger);
-    background: #fef3f2;
+    background: color-mix(in oklab, var(--ui-color-danger) 12%, transparent);
 
     &:hover {
-      border-color: #fda29b;
-      background: #fee4e2;
-      color: #b42318;
+      border-color: var(--ui-color-danger);
+      background: color-mix(in oklab, var(--ui-color-danger) 12%, transparent);
+      color: var(--ui-color-danger);
     }
   }
 }
 
 /* Modal Form Styles */
 .portfolio-admin-form {
-  --portfolio-primary: var(--halo-primary-color, #006aff);
-  --portfolio-ink: #101828;
-  --portfolio-muted: #667085;
-  --portfolio-subtle: #98a2b3;
-  --portfolio-line: #d0d5dd;
-  --portfolio-soft: #f8fafc;
-  --portfolio-panel: #ffffff;
+  --portfolio-primary: var(--halo-primary-color, var(--ui-color-info));
+  --portfolio-ink: var(--ui-color-foreground);
+  --portfolio-muted: var(--ui-color-foreground-muted);
+  --portfolio-subtle: var(--ui-color-foreground-subtle);
+  --portfolio-line: var(--ui-color-border);
+  --portfolio-soft: var(--ui-color-surface-subtle);
+  --portfolio-panel: var(--ui-color-surface);
   --portfolio-focus: color-mix(in srgb, var(--portfolio-primary), transparent 84%);
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  --portfolio-radius-sm: 6px;
+  --portfolio-radius-md: 10px;
 
   display: flex;
   flex-direction: column;
@@ -2097,9 +2097,9 @@ fieldset.portfolio-admin-form {
   flex-direction: column;
   gap: 0.875rem;
   padding: 1rem;
-  border: 1px solid #e4e7ec;
-  border-radius: var(--radius-md);
-  background: #fbfcfe;
+  border: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+  border-radius: var(--portfolio-radius-md);
+  background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
 
   &.is-last {
     padding: 0;
@@ -2142,7 +2142,7 @@ fieldset.portfolio-admin-form {
 
     &.is-required span::after {
       content: ' *';
-      color: #d92d20;
+      color: var(--ui-color-danger);
     }
 
     > span {
@@ -2169,10 +2169,10 @@ fieldset.portfolio-admin-form {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid var(--portfolio-line);
-  border-radius: var(--radius-md);
-  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  border-radius: var(--portfolio-radius-md);
+  background: linear-gradient(180deg, var(--ui-color-surface-subtle) 0%, color-mix(in oklab, var(--ui-color-info) 12%, transparent) 100%);
   color: var(--portfolio-subtle);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 80%, transparent);
 
   img {
     width: 100%;
@@ -2198,17 +2198,17 @@ fieldset.portfolio-admin-form {
 }
 
 .portfolio-admin-cover-clear {
-  border-color: #d0d5dd !important;
-  background: #fff !important;
-  color: #526071 !important;
+  border-color: var(--ui-color-info) !important;
+  background: var(--ui-color-surface) !important;
+  color: var(--ui-color-foreground-secondary) !important;
   box-shadow:
-    0 1px 2px rgba(16, 24, 40, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    0 1px 2px color-mix(in oklab, var(--ui-color-info) 5%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 70%, transparent);
 
   &:hover {
-    border-color: #98a2b3 !important;
-    background: #f8fafc !important;
-    color: #101828 !important;
+    border-color: var(--ui-color-foreground-subtle) !important;
+    background: var(--ui-color-surface-subtle) !important;
+    color: var(--ui-color-info) !important;
   }
 
   &:active {
@@ -2221,40 +2221,40 @@ fieldset.portfolio-admin-form {
 .portfolio-admin-textarea {
   width: 100%;
   border: 1px solid var(--portfolio-line);
-  border-radius: var(--radius-sm);
+  border-radius: var(--portfolio-radius-sm);
   background: var(--portfolio-panel);
   color: var(--portfolio-ink);
   font-size: 0.875rem;
   line-height: 1.5;
   outline: none;
   box-shadow:
-    0 1px 2px rgba(16, 24, 40, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    0 1px 2px color-mix(in oklab, var(--ui-color-info) 5%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 70%, transparent);
   transition:
     border-color 0.18s ease,
     box-shadow 0.18s ease,
     background-color 0.18s ease;
 
   &::placeholder {
-    color: #8a9ab0;
+    color: var(--ui-color-info);
   }
 
   &:hover {
-    border-color: #98a2b3;
+    border-color: var(--ui-color-foreground-subtle);
   }
 
   &:focus {
     border-color: var(--portfolio-primary);
-    background: #fff;
+    background: var(--ui-color-surface);
     box-shadow:
       0 0 0 3px var(--portfolio-focus),
-      0 1px 2px rgba(16, 24, 40, 0.05);
+      0 1px 2px color-mix(in oklab, var(--ui-color-info) 5%, transparent);
   }
 
   &:disabled {
-    border-color: #e4e7ec;
-    background: #f2f4f7;
-    color: #98a2b3;
+    border-color: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+    background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+    color: var(--ui-color-foreground-subtle);
     cursor: not-allowed;
   }
 }
@@ -2286,9 +2286,9 @@ fieldset.portfolio-admin-form {
   align-items: flex-start;
   gap: 0.75rem;
   padding: 0.875rem 1rem;
-  border: 1px solid #e4e7ec;
-  border-radius: var(--radius-md);
-  background: #fff;
+  border: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
+  border-radius: var(--portfolio-radius-md);
+  background: var(--ui-color-surface);
   cursor: pointer;
   transition:
     border-color 0.18s ease,
@@ -2296,7 +2296,7 @@ fieldset.portfolio-admin-form {
 
   &:hover {
     border-color: var(--portfolio-line);
-    background: #fbfcfe;
+    background: color-mix(in oklab, var(--ui-color-info) 12%, transparent);
   }
 
   input[type='checkbox'] {
@@ -2326,16 +2326,16 @@ fieldset.portfolio-admin-form {
 .portfolio-project-card :deep(.card__header) {
   padding: 0;
   border-bottom: 1px solid var(--portfolio-line);
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border-radius: var(--portfolio-radius-md) var(--portfolio-radius-md) 0 0;
   background:
-    linear-gradient(180deg, rgba(248, 250, 252, 0.98), rgba(244, 247, 251, 0.98)), #f8fafc;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    linear-gradient(180deg, color-mix(in oklab, var(--ui-color-surface-subtle) 98%, transparent), color-mix(in oklab, var(--ui-color-info) 12%, transparent)), var(--ui-color-surface-subtle);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 72%, transparent);
 }
 
 .portfolio-project-card :deep(.card__footer) {
   padding: 1rem 1.25rem;
   border-top: 1px solid var(--portfolio-line);
-  background: #fff;
+  background: var(--ui-color-surface);
 }
 
 :deep(.modal-footer) {
@@ -2356,13 +2356,13 @@ fieldset.portfolio-admin-form {
 }
 
 .portfolio-admin-modal-actions :deep(.btn-secondary) {
-  background: #fff;
+  background: var(--ui-color-surface);
 }
 
 .portfolio-admin-modal-actions :deep(.btn-primary) {
   box-shadow:
-    0 1px 2px rgba(16, 24, 40, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 1px 2px color-mix(in oklab, var(--ui-color-info) 8%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--ui-color-surface) 20%, transparent);
 }
 
 @media (max-width: 768px) {
@@ -2450,7 +2450,7 @@ fieldset.portfolio-admin-form {
 
   .project-list-meta-block {
     border-right: 0;
-    border-bottom: 1px solid #e4eaf2;
+    border-bottom: 1px solid color-mix(in oklab, var(--ui-color-info) 12%, transparent);
 
     &:last-child {
       border-bottom: 0;
