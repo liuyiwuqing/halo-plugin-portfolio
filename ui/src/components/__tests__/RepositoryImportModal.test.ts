@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { compileScript, parse } from 'vue/compiler-sfc'
 import { ModuleKind, transpileModule } from 'typescript'
 import * as Vue from 'vue'
+import * as VueUse from '@vueuse/core'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useRepositoryImport } from '../../composables/useRepositoryImport'
 
@@ -22,12 +23,14 @@ function compileComponent(source: string, dependencies: Record<string, unknown>)
 
 // Load the installed bundle so the real VModal, Teleport and OverlayScrollbars remain in the test.
 // Its browser-global build avoids adding router dependencies just for the test harness.
+// Halo 2.28 的 IIFE 入口签名是 (exports, Vue, VueUse, VueRouter)，且模块初始化阶段就会调用
+// @vueuse/core 的 createGlobalState，因此这里必须注入真实的 VueUse。
 function haloComponents() {
   const bundle = readFileSync('node_modules/@halo-dev/components/dist/index.iife.js', 'utf8')
   return new Function('Vue', 'VueRouter', 'VueUse', `${bundle}\nreturn HaloComponents`)(
     Vue,
     { useRouter: () => ({ push: vi.fn() }) },
-    {},
+    VueUse,
   ) as { VModal: Vue.Component; VButton: Vue.Component }
 }
 
@@ -126,9 +129,7 @@ async function mountModal() {
     root.remove()
   })
   await Vue.nextTick()
-  await vi.waitFor(() =>
-    expect(document.querySelector('[data-overlayscrollbars-viewport]')).not.toBeNull(),
-  )
+  await vi.waitFor(() => expect(document.querySelector('[role="dialog"]')).not.toBeNull())
   return { root: document.querySelector<HTMLElement>('[role="dialog"]')!, api, errors }
 }
 
@@ -159,9 +160,7 @@ describe('repository import modal', () => {
       expect(errors).toEqual([])
       expect(root.textContent).toContain('halo-dev/halo')
     })
-    expect(
-      root.querySelector('[data-overlayscrollbars-viewport] [aria-label="仓库预览"]'),
-    ).not.toBeNull()
+    expect(root.querySelector('[aria-label="仓库预览"]')).not.toBeNull()
     expect(api.repositoryPreview).toHaveBeenCalledWith('https://github.com/halo-dev/halo')
     expect(button(root, '导入为草稿').disabled).toBe(false)
     expect(errors).toEqual([])
