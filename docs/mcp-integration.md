@@ -33,3 +33,9 @@
 ## 未暴露的能力
 
 - 公开页面列表与推荐项目接口基于同一查询服务，可直接使用 `list_portfolio_projects` 并传 `status=published`、`featured=true`。
+
+## 验证
+
+```bash
+./gradlew test --tests 'site.muyin.portfolio.*' -x processResources -x processUiResources
+```
